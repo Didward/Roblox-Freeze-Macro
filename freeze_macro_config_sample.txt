@@ -1,11 +1,27 @@
-# Freeze Macro Configuration
+# Freeze Macro Configuration v2.0
 # Use virtual key codes (hex format) - see Microsoft documentation
 # Common keys: 0x01=LMB, 0x02=RMB, 0x04=MMB, 0x20=Space, 0x11=Ctrl
+
+# Key binding for freeze/unfreeze (hex virtual key code)
 freeze_key=0x04
+
+# Maximum time in seconds before auto-unfreeze (clamped to 1-60 seconds)
 max_freeze_time=9.0
+
+# Duration in milliseconds to briefly unfreeze for safety (clamped to 10-500 ms)
 unfreeze_duration=50
+
+# Mode: false = hold to freeze, true = toggle on/off
 toggle_mode=false
+
+# Allow freezing when target process is not in foreground
 freeze_outside_roblox=true
+
+# Freeze all instances of target process or just the first found
 take_all_processes=false
+
+# Target polling frequency in Hz (clamped to 1-1000 FPS)
 target_fps=120
+
+# Name of the target executable process
 process_name=RobloxPlayerBeta.exe
