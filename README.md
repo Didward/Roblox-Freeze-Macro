@@ -1,16 +1,21 @@
-# Lightweight Freeze Macro
+# Lightweight Freeze Macro v2.0
 
-A minimal, resource-efficient background process that provides only the freeze/lag macro functionality from Spencer Macro Utilities, without the heavy UI overhead.
+A high-performance, resource-efficient background process that provides freeze/lag macro functionality using Windows NT API for process suspension. This rewritten version features modern C++20 architecture with improved safety, maintainability, and performance.
 
 ## Features
 
+- **Modern C++20 Architecture**: Clean separation of concerns with dedicated classes
+- **RAII Resource Management**: Automatic handle cleanup prevents resource leaks
+- **Thread-Safe State**: Atomic operations ensure safe concurrent access
 - **Minimal Resource Usage**: No GUI, runs efficiently in background
 - **Customizable Keybinds**: Configure any key for freeze/unfreeze
-- **Adjustable Timing**: Customizable FPS-based timing for optimal performance  
-- **Safety Features**: Auto-unfreeze to prevent disconnections
+- **Adjustable Timing**: Configurable FPS-based timing for optimal performance  
+- **Safety Features**: Auto-unfreeze to prevent disconnections with validated time ranges
 - **Toggle or Hold Modes**: Choose between toggle and hold-to-freeze behavior
-- **Easy Configuration**: Simple text-based configuration file
+- **Easy Configuration**: Simple text-based configuration file with validation
 - **Real-time Control**: Interactive console commands while running
+- **Robust Error Handling**: Exception-safe design with graceful error recovery
+- **Unicode Support**: Proper wide-string handling for international process names
 
 ## Quick Start
 
@@ -130,11 +135,53 @@ Choose one of these compilers:
 
 ## Technical Details
 
-- **Language**: C++20
+- **Language**: C++20 with modern features (concepts, ranges, std::optional, std::span)
 - **Dependencies**: Windows API, NT API
-- **Architecture**: Single-threaded with efficient polling
-- **Config Format**: Simple key=value text format
-- **Binary Size**: ~100KB (vs ~10MB for full version)
+- **Architecture**: Object-oriented with separation of concerns
+  - `Config`: Configuration data with validation
+  - `ScopedHandle`: RAII wrapper for Windows HANDLE
+  - `ProcessSuspender`: NT API function wrappers
+  - `ProcessManager`: Process discovery and management
+  - `InputHandler`: Keyboard input detection
+  - `AppState`: Thread-safe application state
+  - `ConfigFileHandler`: Configuration persistence
+  - `ConsoleUI`: User interface output
+  - `FreezeMacroApp`: Main application orchestrator
+- **Thread Safety**: Atomic operations with proper memory ordering
+- **Resource Management**: RAII pattern ensures no handle leaks
+- **Config Format**: Simple key=value text format with validation
+- **Binary Size**: ~100-150KB (optimized release build)
+- **Memory Usage**: ~2-5MB typical
+
+## Key Improvements Over v1.0
+
+### Architecture
+- **Before**: Monolithic main() function with global variables
+- **After**: Modular class-based design with clear responsibilities
+
+### Resource Management
+- **Before**: Manual handle cleanup, potential for leaks
+- **After**: RAII wrappers ensure automatic cleanup in all cases
+
+### Type Safety
+- **Before**: Raw function pointers, manual type casts
+- **After**: Type-safe wrappers with error handling
+
+### Configuration
+- **Before**: No validation, arbitrary values accepted
+- **After**: Automatic clamping to safe ranges, validation on load
+
+### Unicode Support
+- **Before**: ANSI-only process name matching
+- **After**: Wide-character support for international process names
+
+### Error Handling
+- **Before**: Minimal error checking
+- **After**: Exception-safe design with graceful degradation
+
+### Code Quality
+- **Before**: Global state, tight coupling
+- **After**: Encapsulated state, loose coupling, testable components
 
 ## License
 
